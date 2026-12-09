@@ -47,6 +47,9 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
           },
           haptic: function (kind) {
             window.webkit.messageHandlers.tb.postMessage({ a: 'haptic', kind: String(kind || '') });
+          },
+          rate: function () {
+            window.webkit.messageHandlers.tb.postMessage({ a: 'rate' });
           }
         };
         """
@@ -162,6 +165,9 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
                       json: body["json"] as? String ?? "")
         case "scan":
             scanQR()
+        case "rate":
+            // Öffnet im App Store direkt das Fenster zum Bewerten.
+            if let u = URL(string: "https://apps.apple.com/app/id6836232032?action=write-review") { UIApplication.shared.open(u) }
         case "haptic":
             let kind = body["kind"] as? String ?? ""
             if kind == "goal" {

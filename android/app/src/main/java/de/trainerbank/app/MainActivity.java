@@ -257,6 +257,20 @@ public class MainActivity extends ComponentActivity {
             runOnUiThread(() -> MainActivity.this.checkUpdate(true, true));
         }
 
+        /** Öffnet den Store-Eintrag der App, damit der Spieler eine Bewertung abgeben kann. */
+        @JavascriptInterface
+        public void rate() {
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + getPackageName())));
+                } catch (Exception e) {
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=" + getPackageName())));
+                    } catch (Exception e2) { /* kein Store und kein Browser vorhanden */ }
+                }
+            });
+        }
+
         @JavascriptInterface
         public void reload() {
             runOnUiThread(() -> { pendingUpdate = null; loadGame(); });
