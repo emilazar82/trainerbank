@@ -8889,7 +8889,7 @@ function icon(name, size) {
   return '<img alt="" aria-hidden="true" src="' + IC[name] + '" width="' + size + '" height="' + size + '">';
 }
 var CREST = '<svg aria-hidden="true" viewBox="0 0 16 16" width="42" height="42" style="flex-shrink:0"><path d="M2 1h12v8l-6 6-6-6z" fill="var(--yellow)"/><path d="M4 3h8v5l-4 4-4-4z" fill="var(--bg)"/><path d="M7 4h2v5h-2z" fill="#fff"/></svg>';
-var BUILD = '9.12. 10:40';
+var BUILD = '10.12. 16:15';
 function coachN() { return state && state.coach ? String(state.coach) : ''; }
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 function euro() { return true; }
@@ -9527,7 +9527,7 @@ function vStart() {
     }
     h += '<button class="tbtn' + (saved ? '' : ' pri') + '" data-a="stnew">Neues Spiel' + (saved ? '' : ' <b>▶</b>') + '</button>';
     h += '<div class="trow">' + (SYNC_URL ? '<button class="tbtn sm" data-a="osin">Mit Code fortsetzen</button>' : '') + '<label class="tbtn sm flab">Aus Datei laden<input type="file" accept=".json,.txt,application/json" data-f="svload" hidden></label></div>';
-    h += '<div class="tfoot">' + (NEWV || (INAPP && !appUpd()) ? '' : '<button class="tlink" data-a="updcheck">' + (ui.updw ? 'Prüfe …' : 'Auf Updates prüfen') + '</button>') + (INAPP ? '' : '<a class="tlink" href="datenschutz.html" target="_blank" rel="noopener">Datenschutz</a>') + '<button class="tlink" data-a="stimp">Impressum</button>' + '</div>';
+    h += '<div class="tfoot">' + (NEWV || (INAPP && !appUpd()) ? '' : '<button class="tlink" data-a="updcheck">' + (ui.updw ? 'Prüfe …' : 'Auf Updates prüfen') + '</button>') + (INAPP ? '' : '<a class="tlink" href="https://youtu.be/-cZJFL0FqkI" target="_blank" rel="noopener">Trailer</a><a class="tlink" href="datenschutz.html" target="_blank" rel="noopener">Datenschutz</a>') + '<button class="tlink" data-a="stimp">Impressum</button>' + '</div>';
     return h + '</div>' + ttlStores() + '</div>';
   }
   if (ui.stP === 'imp') return '<div class="ttl tsubp">' + top + '<div class="tsubc"><button class="tback" data-a="stback">‹ Zurück</button><p class="tsh">IMPRESSUM</p><div class="panel timp"><p class="lbl">ANGABEN GEMÄSS § 5 DDG</p><p>Emil Azar<br>Sichelstraße 25<br>86179 Augsburg<br>Deutschland</p><p class="lbl">KONTAKT</p><p>Telefon: +49 176 26397741<br>E-Mail und weitere Angaben: ' + (INAPP ? 'trainerbank.eu/impressum.html' : '<a href="impressum.html" target="_blank" rel="noopener">trainerbank.eu/impressum.html</a>') + '</p><p class="lbl">VERBRAUCHERSTREITBEILEGUNG</p><p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p><p class="lbl">SPIELINHALTE</p><p>Alle Vereine, Spieler, Trainer, Wappen und Orte im Spiel sind frei erfunden. Ähnlichkeiten mit realen Vereinen oder Personen sind zufällig.</p>' + (INAPP ? '<p>Datenschutzerklärung: trainerbank.eu/datenschutz.html</p>' : '<p><a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a></p>') + '</div></div></div>';
